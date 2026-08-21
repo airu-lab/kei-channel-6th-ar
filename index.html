@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+    "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js",
+    "@pixiv/three-vrm": "https://unpkg.com/@pixiv/three-vrm@2.1.1/lib/three-vrm.module.js",
+    "@pixiv/three-vrm-animation":"https://unpkg.com/@pixiv/three-vrm-animation@2.1.1/lib/three-vrm-animation.module.js"
+    }}
+  </script>
+  <script type="module" src="./scripts/script_v5.js?=v2"></script>
+
+  <title>KEI CHANNEL 6th AR</title>
+</head>
+<body id="all-body">
+  <div id="menu">
+    <div class="slider">
+      <div class="slide slide1"></div>
+      <div class="slide slide2"></div>
+      <div class="slide slide3"></div>
+    </div>
+
+    <p class="line-p">============================</p>
+    <h1>KEI CHANNEL</h1>
+    <p class="line-p">============================</p>
+    <h2>6th Anniversary AR</h2>
+    <p class="line-p">--------------------------------------------</p>
+
+
+    <button id="photoBtn"> 
+        <p class="button-text">📷 写真モード</p><p class="on-p">▶</p>
+    </button>
+
+    <button id="videoBtn">
+      <p class="button-text">🎬 動画を見る</p><p class="on-p">▶</p>
+    </button>
+
+  </div>
+
+
+
+
+<div id="videoScreen" style="display:none;">
+
+  <h2>ケイチャンネル6周年記念</h2>
+  <p>ARTシャツ特典ムービー</p>
+
+  <video id="movie" controls playsinline>
+    <source src="https://airu0604.static.jp/video/move.mp4" type="video/mp4">
+    お使いのブラウザでは動画を再生できません。
+  </video>
+
+  <button id="backToMenuBtn">← 戻る</button>
+
+</div>
+
+
+
+
+  <div id="guide" class="mindar-ui-overlay">
+
+    <img src="./img/guide.png">
+    <p id="guide-p">Tシャツを映してください</p>
+
+  </div>
+
+  <div id="container">
+
+  </div>
+
+
+  <div id="arButtons">
+<button id="backARBtn">← 戻る</button>
+
+    <button id="resetBtn">↺ リセット</button>
+    <button id="upBtn">△</button>
+    <div class="moveRow">
+        <button id="leftBtn">◁</button>
+        <button id="rightBtn">▷</button>
+    </div>
+    <button id="downBtn">▽</button>
+  </div>
+
+  <div id="cameraUI">
+    <button id="captureBtn" style="display:none;">📷撮影</button>
+  </div>
+  <div id="flash"></div>
+</body>
+</html>
