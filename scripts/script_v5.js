@@ -537,12 +537,40 @@ photoBtn.onclick = async () => {
       error3.play().catch(() => {});
       error2.play().catch(() => {});
     }else{
-      alert( e?.name + "あれれ～っ\n\n" + "なんでだろ・・・・\n" + "もう一度お試しください。");
+      //alert( e?.name + "あれれ～っ\n\n" + "なんでだろ・・・・\n" + "もう一度お試しください。");
 
-      const errorName = e?.name || "UnknownError";
-      const errorMessage = e?.message || String(e) || "エラー内容を取得できませんでした";
-      alert("ARを起動できませんでした。\n\n" + "【エラーコード】\n" + errorName + "\n\n【詳細】\n" + errorMessage + "\n\nもう一度お試しください。");
 
+
+
+    console.error("===== AR起動エラー =====");
+    console.error(e);
+    console.error("typeof:", typeof e);
+    console.error("constructor:", e?.constructor?.name);
+    console.error("keys:", e ? Object.keys(e) : "なし");
+    console.error("string:", String(e));
+    console.error("json:", (() => {
+        try {
+            return JSON.stringify(e);
+        } catch {
+            return "JSON化できません";
+        }
+    })());
+
+    alert(
+        "ARを起動できませんでした。\n\n" +
+        "【typeof】\n" + typeof e +
+        "\n\n" +
+        "【constructor】\n" + (e?.constructor?.name || "なし") +
+        "\n\n" +
+        "【String】\n" + String(e) +
+        "\n\n" +
+        "【keys】\n" + (e ? Object.keys(e).join(", ") : "なし") +
+        "\n\n" +
+        "もう一度お試しください。"
+    );
+
+
+      
       error1.play().catch(() => {});
       error2.play().catch(() => {});
     }
